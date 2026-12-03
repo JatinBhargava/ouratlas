@@ -337,8 +337,8 @@ export const CITY_EDITION: StudioSection = {
 <p class="pull">Ten days, five corporations.</p>
 </div>
 <div class="col c2">
-<p>Krishna Byre Gowda, who announced it, also floated music on Metro concourses. newskarnataka reported on 12 October that over 300 organisations and 80 artists had shown interest. Page 12 sets out what is planned, day by day.</p>
-<p>On size, The South First counted over 300 programmes; Deccan Herald's headline says 200 venues; OneIndia's says 200 events.</p>
+<p>Krishna Byre Gowda, who announced it, also floated music on Metro concourses. newskarnataka reported on 12 October that over 300 organisations and 80 artists had shown interest.</p>
+<p>On size, The South First counted over 300 programmes; Deccan Herald's headline says 200 venues.</p>
 </div>
 <div class="col c3">
 <p>Cost differs more. Asianet Newsable gave the state's figure as ₹15 to 20 crore; The Hans India's headline has the JDS questioning a ₹200 crore spend. One is an estimate and the other an opposition figure. We found no budget paper.</p>
@@ -414,7 +414,7 @@ export const CITY_EDITION: StudioSection = {
 <div class="side"><strong>The old ward rolls</strong><span>another reading · The Hans India</span></div>
 </div>
 </div>
-<p class="rule-note">We print both and say who said what; check the Court's record for the request itself. Page 11 tells how the date got here.</p>
+<p class="rule-note">We print both and say who said what. Page 11 tells how the date got here.</p>
 </div><div class="folio"><span>Two readings</span><span>08</span></div></div>`),
     page("09-line", "The Line", `<div class="page line-pg"><div class="pin">
 <span class="lbl c" style="--c:var(--pink)">On the line</span>
@@ -542,12 +542,11 @@ export const CITY_EDITION: StudioSection = {
 <div class="day"><span class="dn">Wed</span><span class="dd">9</span><span class="ev" style="--c:var(--muted)">Nothing verified</span></div>
 </div>
 <div class="later">
-<div><em>Fri 4 Dec</em><span><b>Bengaluru Jatre opens</b>A procession on MG Road and Brigade Road from 4 pm, then ten days of events to 13 December; see page 12</span></div>
-<div><em>Fri 4 Dec</em><span><b>Odisha FC v Bengaluru FC</b>An ISL away fixture at the Kalinga Stadium in Bhubaneswar, per Khel Now's schedule note; we did not find a kick-off time</span></div>
+<div><em>Fri 4 Dec</em><span><b>Bengaluru Jatre opens</b>A procession on MG Road and Brigade Road from 4 pm, then events to 13 December; see page 12</span></div>
+<div><em>Fri 4 Dec</em><span><b>Odisha FC v Bengaluru FC</b>An ISL away fixture at the Kalinga Stadium, Bhubaneswar; no kick-off time found</span></div>
 <div><em>Sat 5 Dec</em><span><b>Yuvan Shankar Raja live</b>At NICE Grounds, per aggregator listings; confirm the time and tickets with the seller</span></div>
 <div><em>Fri 11 – Sun 13 Dec</em><span><b>Jatre book fair</b>Planned with the Kannada and Culture Department; the venue was still to be announced</span></div>
-<div><em>Sun 13 Dec</em><span><b>Marathon, Jatre's close and Fred again..</b>The Times Internet Bengaluru Marathon is listed for 6 am; Jatre closes at Manekshaw Parade Ground; Fred again.. is listed at NICE Grounds</span></div>
-<div><em>By 31 Dec</em><span><b>The city corporation elections</b>The Supreme Court's current deadline; the Election Commission has asked for 31 January 2027</span></div>
+<div><em>Sun 13 Dec</em><span><b>Marathon, Jatre's close and Fred again..</b>The Bengaluru Marathon is listed for 6 am; Jatre closes at Manekshaw Parade Ground; Fred again.. at NICE Grounds</span></div>
 </div>
 <p class="src">The South First · The Hans India · Khel Now · allevents.in · district.in · Siasat</p>
 </div><div class="folio"><span>The week ahead</span><span>14</span></div></div>`),
