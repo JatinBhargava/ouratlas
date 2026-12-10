@@ -133,7 +133,7 @@ const CSS = `.page {
 .cc h3 { font-size: 7.4cqw; }
 .cc .stand { font-size: 2.2cqw; color: var(--muted); max-width: 92%; }
 .cc .list { flex: 1; min-height: 0; display: grid; grid-auto-rows: minmax(0, 1fr); border-top: 0.25cqw solid var(--ink); }
-.cc .row { display: grid; grid-template-columns: minmax(0, 1fr) 20cqw; gap: 3cqw; padding: 1.4cqw 0; border-bottom: 0.15cqw solid var(--rule); min-height: 0; align-items: start; }
+.cc .row { display: grid; grid-template-columns: minmax(0, 1fr) 18cqw; gap: 3cqw; padding: 1.2cqw 0; border-bottom: 0.15cqw solid var(--rule); min-height: 0; align-items: start; }
 .cc .row > div:first-child { display: grid; gap: 0.5cqw; align-content: start; }
 .cc .k { font-family: var(--mono); font-size: 1.4cqw; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
 .cc .row b { font-family: var(--display); font-weight: 400; font-size: 3.4cqw; line-height: 1; }
@@ -339,8 +339,8 @@ export const CITY_EDITION: StudioSection = {
 <p>On where the festival opened, ThePrint has a report headed Christ University, where Shivakumar studied, and one of the procession. Another account puts the inauguration on Kamaraj Road, and he is said to have opened it by playing the dollu. We could not tell if these are two events.</p>
 </div>
 <div class="col c3">
-<p>On size, OneIndia and Deccan Herald said 200 events before the opening, The South First over 300 programmes, and ThePrint's headline on the day says 400 locations. On cost, Asianet Newsable gave the state's figure as ₹15 to 20 crore; the JDS questions ₹200 crore, per The Hans India. We found no budget paper.</p>
-<p class="src">ThePrint (PTI) · The South First · The Hans India · OneIndia · Deccan Herald · Asianet Newsable</p>
+<p>On size, OneIndia and Deccan Herald said 200 events before the opening, The South First over 300 programmes, and ThePrint's headline on the day says 400 locations. On cost, Asianet Newsable gave the state's figure as ₹15 to 20 crore; the JDS questions ₹200 crore, per The Hans India.</p>
+<p class="src">ThePrint · The South First · The Hans India · OneIndia · Deccan Herald · Asianet</p>
 </div>
 </div>
 </div><div class="folio"><span>Feature</span><span>04</span></div></div>`),
@@ -375,10 +375,10 @@ export const CITY_EDITION: StudioSection = {
 <h3 class="hd">Five claims, five verdicts</h3>
 <p class="stand">What was said this week, who said it, and how far our own reading got. A stamp rates our reading, not the claim.</p>
 <div class="list">
-<div class="row"><div><span class="k">Claim · Jatre's size</span><b>It is a 200-event festival</b><p>OneIndia and Deccan Herald said 200 events and The South First over 300 programmes before the opening. ThePrint's headline on the day says 400 locations. They may count different things; we found no official tally.</p></div><div class="stamp" style="--c:var(--pink)">Counts differ</div></div>
+<div class="row"><div><span class="k">Claim · Jatre's size</span><b>It is a 200-event festival</b><p>Before the opening, OneIndia and Deccan Herald said 200 events and The South First over 300 programmes. ThePrint's headline on the day says 400 locations. We found no official tally.</p></div><div class="stamp" style="--c:var(--pink)">Counts differ</div></div>
 <div class="row"><div><span class="k">Claim · Jatre's cost</span><b>It costs ₹15 to 20 crore</b><p>Asianet Newsable gave the state's estimate. The JDS, in The Hans India's headline, questions ₹200 crore. We found no budget paper to settle it.</p></div><div class="stamp" style="--c:var(--yellow)">Unconfirmed</div></div>
 <div class="row"><div><span class="k">Claim · The opening</span><b>About 500 artistes marched</b><p>The South First's plan had around 500 from 20 troupes. A PTI report after the day, via ThePrint, has the same numbers, and 15 art forms, from Opera House Junction.</p></div><div class="stamp" style="--c:var(--green)">Held up</div></div>
-<div class="row"><div><span class="k">Claim · Where it began</span><b>It opened at Christ University</b><p>ThePrint has a report headed Christ University and another of the procession. One account has the inauguration on Kamaraj Road, another at 7 pm. We cannot say if these are two events or two readings of one.</p></div><div class="stamp" style="--c:var(--blue)">Unclear</div></div>
+<div class="row"><div><span class="k">Claim · Where it began</span><b>It opened at Christ University</b><p>ThePrint has a report headed Christ University and another of the procession. One account has the inauguration on Kamaraj Road, another at 7 pm. We cannot say if that is two events.</p></div><div class="stamp" style="--c:var(--blue)">Unclear</div></div>
 <div class="row"><div><span class="k">Claim · The city vote</span><b>It will be held by 31 December</b><p>On 3 December Krishna Byre Gowda said the polls will follow the Court's order (ThePrint). The Hans India has the Commission asking for January 2027. We found no ruling.</p></div><div class="stamp" style="--c:var(--purple)">Both on record</div></div>
 </div>
 <p class="foot">Most pages could not be opened, so every verdict rests on search summaries and headlines. Sources: ThePrint · The South First · The Hans India · OneIndia · Deccan Herald · Asianet Newsable.</p>
