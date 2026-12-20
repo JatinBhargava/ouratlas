@@ -4,6 +4,36 @@ import type { PostMeta } from "./types";
 /** Every published post, newest first. */
 export const POSTS: PostMeta[] = [
   {
+    "slug": "ai-magazine-layout-from-photos",
+    "title": "Let the editor lay out your magazine from your photos",
+    "description": "The editor reads your story, looks at your photographs and draws every page of your issue in its own colours. How to ask it, steer it and undo it.",
+    "kind": "spotlight",
+    "date": "2026-12-14",
+    "tags": [
+      "ai",
+      "photo albums",
+      "weddings"
+    ],
+    "keyword": "ai magazine layout from photos",
+    "feature": "0.1.0",
+    "minutes": 7
+  },
+  {
+    "slug": "design-a-photo-poster-online",
+    "title": "Design a photo poster online, one page at a time",
+    "description": "How the one-page poster lets you place photos, words and shapes on a single sheet and download it as a PDF or picture, with no account and no upload.",
+    "kind": "spotlight",
+    "date": "2026-11-30",
+    "tags": [
+      "posters",
+      "print",
+      "weddings"
+    ],
+    "keyword": "design a photo poster online",
+    "feature": "0.3.0",
+    "minutes": 7
+  },
+  {
     "slug": "share-photo-magazine-link-privately",
     "title": "Share your photo magazine by a private, sealed link",
     "description": "How Save & share turns your Atlas issue into a private link for family, why the key never reaches our server, and how to invite people to read or edit.",
@@ -110,6 +140,8 @@ export const POSTS: PostMeta[] = [
 
 /** Each post's rendered HTML, a chunk of its own so only the post being read is fetched. */
 export const BODIES: Record<string, () => Promise<{ default: string }>> = {
+  "ai-magazine-layout-from-photos": () => import("./bodies/ai-magazine-layout-from-photos"),
+  "design-a-photo-poster-online": () => import("./bodies/design-a-photo-poster-online"),
   "share-photo-magazine-link-privately": () => import("./bodies/share-photo-magazine-link-privately"),
   "design-magazine-pages-by-hand": () => import("./bodies/design-magazine-pages-by-hand"),
   "voice-note-to-written-story": () => import("./bodies/voice-note-to-written-story"),
