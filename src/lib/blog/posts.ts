@@ -4,6 +4,21 @@ import type { PostMeta } from "./types";
 /** Every published post, newest first. */
 export const POSTS: PostMeta[] = [
   {
+    "slug": "copy-edit-your-story-with-ai",
+    "title": "Have your story copy-edited before it goes to press",
+    "description": "The copy desk gives your magazine's story an editor's pass for rhythm and grammar, in your own voice. How to use it, what it keeps, and what to know.",
+    "kind": "spotlight",
+    "date": "2026-12-21",
+    "tags": [
+      "writing",
+      "ai",
+      "weddings"
+    ],
+    "keyword": "copy edit your story with ai",
+    "feature": "0.1.0",
+    "minutes": 7
+  },
+  {
     "slug": "ai-magazine-layout-from-photos",
     "title": "Let the editor lay out your magazine from your photos",
     "description": "The editor reads your story, looks at your photographs and draws every page of your issue in its own colours. How to ask it, steer it and undo it.",
@@ -140,6 +155,7 @@ export const POSTS: PostMeta[] = [
 
 /** Each post's rendered HTML, a chunk of its own so only the post being read is fetched. */
 export const BODIES: Record<string, () => Promise<{ default: string }>> = {
+  "copy-edit-your-story-with-ai": () => import("./bodies/copy-edit-your-story-with-ai"),
   "ai-magazine-layout-from-photos": () => import("./bodies/ai-magazine-layout-from-photos"),
   "design-a-photo-poster-online": () => import("./bodies/design-a-photo-poster-online"),
   "share-photo-magazine-link-privately": () => import("./bodies/share-photo-magazine-link-privately"),
