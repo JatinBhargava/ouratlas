@@ -1,6 +1,6 @@
 /**
  * The City Edition: sixteen pages for a weekly issue about one city, set with a
- * sample edition of Bengaluru news (14–16 December 2026, with a look ahead to 24 December).
+ * sample edition of Bengaluru news (17–20 December 2026, with a look ahead to New Year's Eve).
  *
  * Written here rather than drawn on the design canvas, so it is not in
  * `pages.json` (which only `scripts/studio.ts` writes). `loadStudio` adds it to
@@ -8,21 +8,21 @@
  *
  * The other complete issues tell one story; a city edition carries many short
  * ones, so its pages are built for that: a front page with teasers, contents by
- * section, big figures, a then-and-now pair, briefs, a claim check with a verdict stamp on each row,
+ * section, big figures, a timeline of one story's moving dates, briefs, a claim check with a verdict stamp on each row,
  * two readings of a story side by side, a transit route, rider questions answered, a civic tracker (a table of one story's deadlines, each with its status),
- * a glossary of the week's terms, scorecards, a week of dates, a reader's page and a sources page. Every page is sized in container units (`cqw`) against its own
+ * a glossary of the week's terms, scorecards, a run of dates, a reader's page and a sources page. Every page is sized in container units (`cqw`) against its own
  * 780px width, so it draws the same at any scale the studio shows it.
  *
  * Only the site's Instrument Serif is a webfont here; the sans and mono are
  * system stacks, like the rest of the studio. The route diagram is inline SVG,
  * which the editor leaves alone (`fill-in.tsx` skips anything inside `svg`),
  * so its station names are part of the drawing, not text to retype. This
- * edition's new layout, the civic tracker on page 11, replaced the long read:
- * the window's one big story (the Supreme Court's last date for the city
- * polls) is a run of deadlines and what became of each, which a table with a
- * status stamp shows better than prose, and the long read's rail of dates said
- * the same thing a second time. The earlier new layouts (the claim check, the
- * glossary) stay. The issue is capped at sixteen
+ * edition's new layout, the timeline on page 5, replaced the then-and-now
+ * pair: the Blue Line has had six opening dates in print, and two columns
+ * could show only the first and the last, while a spine of dates in order of
+ * the date each names, with a "today" marker, shows how the target kept moving
+ * and which of them have already passed. The earlier new layouts (the claim
+ * check, the civic tracker, the glossary) stay. The issue is capped at sixteen
  * pages. A quiet window is printed as one: a section with nothing verifiable
  * says it found none, rather than padding.
  *
@@ -103,20 +103,22 @@ const CSS = `.page {
 .lead-pg .c1 p:first-child::first-letter { font-family: var(--display); float: left; font-size: 7.2cqw; line-height: 0.8; padding: 0.6cqw 0.8cqw 0 0; color: var(--purple); }
 .pull { font-family: var(--display); font-style: italic; font-size: 3.4cqw; line-height: 1.08; color: var(--purple); border-top: 0.25cqw solid var(--purple); padding-top: 1.2cqw; }
 
-/* 05 Then and Now */
-.then h3 { font-size: 7.4cqw; }
-.then .stand { font-size: 2.2cqw; color: var(--muted); max-width: 92%; }
-.then .pair { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 2cqw; align-items: stretch; }
-.then .yr { border-top: 0.6cqw solid var(--c); padding-top: 1.3cqw; display: grid; gap: 0.8cqw; align-content: start; }
-.then .yr .y { font-family: var(--mono); font-size: 1.55cqw; letter-spacing: 0.1em; text-transform: uppercase; color: var(--c); }
-.then .yr strong { font-family: var(--display); font-weight: 400; font-size: 10.5cqw; line-height: 0.9; color: var(--c); letter-spacing: -0.02em; font-variant-numeric: lining-nums; }
-.then .yr p { font-size: 2cqw; line-height: 1.4; }
-.then .arrow { align-self: center; font-family: var(--display); font-size: 5.4cqw; color: var(--muted); }
-.then .cmp { display: grid; border-top: 0.25cqw solid var(--ink); }
-.then .cmp > div { display: grid; grid-template-columns: 13cqw minmax(0, 1fr) minmax(0, 1fr); gap: 2.2cqw; padding: 2.2cqw 0; border-bottom: 0.15cqw solid var(--rule); }
-.then .cmp .k { font-family: var(--mono); font-size: 1.45cqw; text-transform: uppercase; letter-spacing: 0.06em; color: var(--blue); padding-top: 0.3cqw; }
-.then .cmp span:not(.k) { font-size: 2.05cqw; line-height: 1.38; }
-.then .note { margin-top: auto; border-top: 0.15cqw solid var(--rule); padding-top: 1.4cqw; font-size: 1.85cqw; line-height: 1.4; color: var(--muted); }
+/* 05 Timeline */
+.tl h3 { font-size: 7.4cqw; }
+.tl .stand { font-size: 2.1cqw; color: var(--muted); max-width: 92%; }
+.tl .spine { position: relative; flex: 1; min-height: 0; display: flex; flex-direction: column; justify-content: space-between; border-top: 0.25cqw solid var(--ink); padding-top: 1cqw; }
+.tl .spine::before { content: ""; position: absolute; left: 21.4cqw; top: 2cqw; bottom: 2cqw; width: 0.7cqw; margin-left: -0.35cqw; background: var(--rule); border-radius: 1cqw; }
+.tl .nd { position: relative; display: grid; grid-template-columns: 17cqw 6cqw minmax(0, 1fr); gap: 0 1.4cqw; align-items: start; }
+.tl .nd em { font-style: normal; font-family: var(--mono); font-size: 1.7cqw; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); text-align: right; padding-top: 0.4cqw; }
+.tl .nd .dot { justify-self: center; width: 3.2cqw; height: 3.2cqw; margin-top: 0.3cqw; border-radius: 50%; background: var(--paper); border: 0.8cqw solid var(--c); position: relative; z-index: 1; }
+.tl .nd > div { display: grid; gap: 0.3cqw; align-content: start; }
+.tl .nd b { font-family: var(--display); font-weight: 400; font-size: 3.3cqw; line-height: 1; }
+.tl .nd p { font-size: 1.8cqw; line-height: 1.32; }
+.tl .nd .src { font-size: 1.35cqw; }
+.tl .nd.today em { color: var(--green); font-weight: 600; }
+.tl .nd.today b { color: var(--green); font-size: 2.6cqw; }
+.tl .nd.today .dot { background: var(--green); }
+.tl .note { border-top: 0.15cqw solid var(--rule); padding-top: 1.3cqw; font-size: 1.8cqw; line-height: 1.4; color: var(--muted); }
 
 /* 06 Desk Briefs */
 .briefs-pg h3 { font-size: 7.8cqw; }
@@ -271,37 +273,37 @@ export const CITY_EDITION: StudioSection = {
   id: "city-edition",
   group: "issues",
   name: "City Edition · Bengaluru",
-  blurb: "An edition of one city on sixteen pages: front page, contents by section, the numbers, the Supreme Court's last date for the city vote, a metro target that moved again, a claim check with a verdict on each row, two readings of what comes next, the Pink Line, rider questions answered, a civic tracker of the vote's deadlines, a glossary of the week's terms, the scoreboard and the week ahead",
+  blurb: "An edition of one city on sixteen pages: front page, contents by section, the numbers, the Election Commission's two timetables for the city vote, a timeline of the Blue Line's moving target, a claim check with a verdict on each row, two readings of the same dates, the Pink Line's underground trials, rider questions answered, a civic tracker of the vote's deadlines, a glossary of the week's terms, the scoreboard and the days to New Year's Eve",
   pages: [
     page("01-front", "City Front", `<div class="page front"><div class="pin">
-<div class="mast"><h3 class="hd">Atlas <i>Bengaluru</i></h3><div class="date">Week 51<br>14–16 Dec 2026<br>Issue 11</div></div>
+<div class="mast"><h3 class="hd">Atlas <i>Bengaluru</i></h3><div class="date">Week 52<br>17–20 Dec 2026<br>Issue 12</div></div>
 <div class="lines" aria-hidden="true"><i style="background:var(--purple)"></i><i style="background:var(--green)"></i><i style="background:var(--yellow)"></i><i style="background:var(--pink)"></i><i style="background:var(--blue)"></i></div>
 <div class="hero"><img class="photo" src="%photo:blr-town-hall%" alt="Sir Puttanna Chetty Town Hall, Bengaluru"><span class="cap">Town Hall, a Bengaluru landmark · Harvinder Chandigarh, CC BY 4.0</span></div>
 <div class="lead">
-<h4 class="hd">The Court gives the city vote a last date: 15 February</h4>
-<p>On Monday 14 December the Supreme Court told the Election Commission to finish the five corporation polls by 15 February 2027, and to expect no more time, reports say. Bengaluru FC stay top of the table, as far as we could find.</p>
+<h4 class="hd">The Commission says March; the Court said 15 February</h4>
+<p>On Thursday 17 December the State Election Commission gave the Supreme Court two timetables for the city polls, the later ending on 16 March, reports say. Bengaluru FC drew 3–3 at home with East Bengal.</p>
 </div>
 <div class="teasers">
 <div style="--c:var(--yellow)"><b>The vote, deadline by deadline</b><span>p. 11</span></div>
-<div style="--c:var(--blue)"><b>What comes next, two ways</b><span>p. 08</span></div>
-<div style="--c:var(--purple)"><b>A match, two gigs, Christmas Eve</b><span>p. 14</span></div>
+<div style="--c:var(--blue)"><b>Two timetables, two sets of dates</b><span>p. 08</span></div>
+<div style="--c:var(--purple)"><b>A match, a concert, New Year's Eve</b><span>p. 14</span></div>
 </div>
 </div><div class="folio"><span>Atlas Bengaluru</span><span>01</span></div></div>`),
     page("02-index", "Section Index", `<div class="page index"><div class="pin">
 <span class="lbl">In this issue</span>
 <div class="route">
 <div class="stop" style="--c:var(--purple)"><span class="dot">03</span><div><b>By the numbers</b><span>The edition in six figures</span></div><span class="pg">p. 03</span></div>
-<div class="stop" style="--c:var(--yellow)"><span class="dot">04</span><div><b>The vote</b><span>The Court sets 15 February</span></div><span class="pg">p. 04</span></div>
-<div class="stop" style="--c:var(--blue)"><span class="dot">05</span><div><b>Then and now</b><span>The Blue Line, from mid-2026 to 2028</span></div><span class="pg">p. 05</span></div>
-<div class="stop" style="--c:var(--green)"><span class="dot">06</span><div><b>City desk</b><span>The vote, the metro, football, a dump</span></div><span class="pg">p. 06</span></div>
+<div class="stop" style="--c:var(--yellow)"><span class="dot">04</span><div><b>The vote</b><span>The Commission asks for until March</span></div><span class="pg">p. 04</span></div>
+<div class="stop" style="--c:var(--blue)"><span class="dot">05</span><div><b>Timeline</b><span>The Blue Line, a target at a time</span></div><span class="pg">p. 05</span></div>
+<div class="stop" style="--c:var(--green)"><span class="dot">06</span><div><b>City desk</b><span>The vote, a fare review, a draw, two raises</span></div><span class="pg">p. 06</span></div>
 <div class="stop" style="--c:var(--green)"><span class="dot">07</span><div><b>Claim check</b><span>Five claims, and how far we could check them</span></div><span class="pg">p. 07</span></div>
-<div class="stop" style="--c:var(--yellow)"><span class="dot">08</span><div><b>Two readings</b><span>What comes next for the vote</span></div><span class="pg">p. 08</span></div>
-<div class="stop" style="--c:var(--pink)"><span class="dot">09</span><div><b>On the line</b><span>Six stations open, trials under the city</span></div><span class="pg">p. 09</span></div>
+<div class="stop" style="--c:var(--yellow)"><span class="dot">08</span><div><b>Two readings</b><span>Polling day or finish line</span></div><span class="pg">p. 08</span></div>
+<div class="stop" style="--c:var(--pink)"><span class="dot">09</span><div><b>On the line</b><span>Underground trials reach Dairy Circle</span></div><span class="pg">p. 09</span></div>
 <div class="stop" style="--c:var(--pink)"><span class="dot">10</span><div><b>Rider questions</b><span>Six answers, one still open</span></div><span class="pg">p. 10</span></div>
 <div class="stop" style="--c:var(--yellow)"><span class="dot">11</span><div><b>Civic tracker</b><span>The city vote, deadline by deadline</span></div><span class="pg">p. 11</span></div>
 <div class="stop" style="--c:var(--blue)"><span class="dot">12</span><div><b>Terms of the week</b><span>Eight words, in plain language</span></div><span class="pg">p. 12</span></div>
-<div class="stop" style="--c:var(--green)"><span class="dot">13</span><div><b>Field &amp; ground</b><span>Bengaluru FC, top after a 1–0 away</span></div><span class="pg">p. 13</span></div>
-<div class="stop" style="--c:var(--purple)"><span class="dot">14</span><div><b>The week ahead</b><span>A match, two gigs, Christmas Eve</span></div><span class="pg">p. 14</span></div>
+<div class="stop" style="--c:var(--green)"><span class="dot">13</span><div><b>Field &amp; ground</b><span>Bengaluru FC, 3–3 from two down</span></div><span class="pg">p. 13</span></div>
+<div class="stop" style="--c:var(--purple)"><span class="dot">14</span><div><b>The days ahead</b><span>A match, Christmas, New Year's Eve</span></div><span class="pg">p. 14</span></div>
 <div class="stop" style="--c:var(--purple)"><span class="dot">15</span><div><b>Reader's page</b><span>Your Bengaluru, in your words</span></div><span class="pg">p. 15</span></div>
 </div>
 <div class="how"><span>Every item ends with its source. <span class="flag">2 readings</span> marks a name, date or figure the papers don't agree on.</span></div>
@@ -310,57 +312,56 @@ export const CITY_EDITION: StudioSection = {
 <span class="lbl">By the numbers</span>
 <h3 class="hd" style="font-size:7.4cqw">The edition, counted</h3>
 <div class="grid">
-<div class="n" style="--c:var(--yellow)"><strong style="font-size:9cqw">15 Feb</strong><p>The Supreme Court's new last date for the five city corporation elections, set on Monday 14 December, with no extension beyond it, reports say.</p><span class="src">The Reader; Khanlist; Vartha Bharati (summaries)</span></div>
-<div class="n" style="--c:var(--purple)"><strong>31 Dec</strong><p>The deadline the Court set on 17 July, which the new date replaces. The Commission had asked for it to move.</p><span class="src">Deccan Herald; Free Press Journal</span></div>
-<div class="n" style="--c:var(--blue)"><strong>3 months</strong><p>What the Election Commission said it needed once it had the revised voter list, as The Hans India reported. The Court gave it about two.</p><span class="src">The Hans India (summaries)</span></div>
-<div class="n" style="--c:var(--green)"><strong>1–0</strong><p>Bengaluru FC's win at Mohun Bagan SG on 9 December, which put them top of the ISL. We found no later result.</p><span class="src">Khel Now; myKhel</span></div>
-<div class="n" style="--c:var(--pink)"><strong>33,409</strong><p>Reported riders on the Pink Line's first day, Saturday 14 November. Still the only count we found, five weeks on.</p><span class="src">newskarnataka, 15 Nov</span></div>
-<div class="n" style="--c:var(--blue)"><strong>May 2027</strong><p>The opening target Swarajya reported on 5 December for the Pink Line's underground stretch, where a headline says trials began that day.</p><span class="src">Swarajya, 5 Dec; Goodreturns (headline)</span></div>
+<div class="n" style="--c:var(--yellow)"><strong style="font-size:9cqw">16 Mar</strong><p>The latest finish date the State Election Commission gave the Supreme Court on 17 December for the five corporation polls, reports say.</p><span class="src">Deccan Herald; The Reader (summaries)</span></div>
+<div class="n" style="--c:var(--purple)"><strong>15 Feb</strong><p>The Court's own target, which the Commission told it could not be met because of the voter-roll work.</p><span class="src">Deccan Herald; The News Minute (headlines)</span></div>
+<div class="n" style="--c:var(--blue)"><strong>68 days</strong><p>How long the Commission says the whole job takes from a start date: at least 42 for the rolls and 25 or 26 for the election.</p><span class="src">Deccan Herald; Particle (summaries)</span></div>
+<div class="n" style="--c:var(--green)"><strong>3–3</strong><p>Bengaluru FC against East Bengal at the Kanteerava on 17 December, after being two goals down.</p><span class="src">Khel Now; ESPN India</span></div>
+<div class="n" style="--c:var(--pink)"><strong>230 min</strong><p>The longest a rider may stay inside the metro network, BMRCL clarified; the limit inside one station is 60 minutes.</p><span class="src">Deccan Herald (headline, undated)</span></div>
+<div class="n" style="--c:var(--blue)"><strong>$3.71M</strong><p>The seed round Bengaluru's Kello closed, led by Peak XV. It ran on 16 December, a day before our window, and is the latest raise we could confirm.</p><span class="src">YourStory, 16 Dec</span></div>
 </div>
 </div><div class="folio"><span>By the numbers</span><span>03</span></div></div>`),
     page("04-lead", "Broadsheet Lead", `<div class="page lead-pg"><div class="pin">
 <span class="lbl c" style="--c:var(--yellow)">The vote</span>
-<h3 class="hd">The Court gives the polls a last date</h3>
-<p class="stand">On Monday 14 December the Supreme Court told the State Election Commission to finish the five corporation elections by 15 February 2027. Three outlets say so; we read none in full.</p>
+<h3 class="hd">The Commission asks for until March</h3>
+<p class="stand">On Thursday 17 December the State Election Commission told the Supreme Court it can finish the five corporation elections only by 16 March 2027. Summaries of several outlets say so; we opened none.</p>
 <div class="body">
 <div class="ph"><img class="photo" style="object-position:50% 18%" src="%photo:blr-vidhana-soudha%" alt="Vidhana Soudha lit up at night"><span class="cap">Illustration only: Vidhana Soudha at night; the hearing was in the Supreme Court · Sai23ganesh, CC BY-SA 4.0</span></div>
 <div class="col c1">
-<p>The bench, led by Chief Justice Surya Kant, criticised the Commission for delaying, Vartha Bharati and The Reader reported. It asked for a time-bound schedule that finishes the whole process by 15 February, and said it would grant nothing beyond it.</p>
-<p class="pull">No extension beyond 15 February.</p>
+<p>The Court had asked for a firm schedule by 16 December and a promise to finish by 15 February. Reports say the Commission's papers reached it a day later and say it received and checked the final voter-roll data from the Election Commission of India only on 16 December, after a fault with a hard disk.</p>
+<p class="pull">Two timetables, and a choice for the Court.</p>
 </div>
 <div class="col c2">
-<p>The Commission had asked to move the 31 December deadline, saying it lacked the revised voter lists after the special revision. It also raised redrawing ward boundaries; the reports say the Court would not allow it.</p>
+<p>The first has polling on 22 February and the whole process done by 28 February. The second has polling on 12 March and the process done by 16 March. The Commission says the rolls need at least 42 days and the election 25 or 26.</p>
 </div>
 <div class="col c3">
-<p>The Election Commission of India said it had sent the revised list on, while the state and the Commission reported a glitch opening it. Whether the schedule is due on 16 December or the case returns on 18 January, the reports differ (page 08).</p>
-<p class="src">The Reader · Khanlist · Vartha Bharati · Deccan Herald · The Hans India</p>
+<p>The Court has called the Commission's earlier explanations delaying tactics, a News Minute headline says. When we searched, no order on the two options had been reported, so 15 February may still stand (pages 08 and 11).</p>
+<p class="src">Deccan Herald · The Reader · Indian Opinion · The News Minute · Particle</p>
 </div>
 </div>
 </div><div class="folio"><span>Feature</span><span>04</span></div></div>`),
-    page("05-then-now", "Then and Now", `<div class="page then"><div class="pin">
-<span class="lbl c" style="--c:var(--blue)">Then and now</span>
-<h3 class="hd">The Blue Line, from mid-2026 to 2028</h3>
-<p class="stand">A 2025 report aimed for the first stretch by the middle of this year. A report from August puts full airport connectivity at March 2028.</p>
-<div class="pair">
-<div class="yr" style="--c:var(--muted)"><span class="y">2025 · the aim</span><strong>Mid-2026</strong><p>Asianet Newsable reported that BMRCL aimed to open the first phase of the Blue Line, Central Silk Board to KR Puram, around June 2026.</p></div>
-<span class="arrow" aria-hidden="true">→</span>
-<div class="yr" style="--c:var(--blue)"><span class="y">Aug 2026 · latest found</span><strong>Mar 2028</strong><p>Swarajya's headline says the Blue Line will open in phases, with full airport connectivity now targeted for March 2028. We read the headline only.</p></div>
+    page("05-timeline", "Timeline", `<div class="page tl"><div class="pin">
+<span class="lbl c" style="--c:var(--blue)">Timeline</span>
+<h3 class="hd">The Blue Line, a target at a time</h3>
+<p class="stand">The first stretch, Central Silk Board to KR Puram, has had a new opening date in print again and again. Each stop is a date a report gave, set in order of the date it names.</p>
+<div class="spine">
+<div class="nd"><em>Jun 2026</em><i class="dot" style="--c:var(--muted)"></i><div><b>The aim in 2025</b><p>A BMRCL official was reported to say the first phase was on track for a June 2026 launch.</p><span class="src">Asianet Newsable (2025)</span></div></div>
+<div class="nd"><em>End 2026</em><i class="dot" style="--c:var(--muted)"></i><div><b>First phase by year's end</b><p>A Daily Jagran headline said the first phase would run by the end of 2026. We found no date on it.</p><span class="src">The Daily Jagran (headline)</span></div></div>
+<div class="nd today"><em>Today</em><i class="dot" style="--c:var(--green)"></i><div><b>Monday 21 December 2026</b></div></div>
+<div class="nd"><em>Mar 2027</em><i class="dot" style="--c:var(--blue)"></i><div><b>Pushed to March 2027</b><p>Goodreturns, undated, said the first phase had moved to March 2027.</p><span class="src">Goodreturns</span></div></div>
+<div class="nd"><em>Mid-2027</em><i class="dot" style="--c:var(--blue)"></i><div><b>Trials begin, service by mid-2027</b><p>One summary says trial runs began on 24 November, with passengers expected by mid-2027, subject to safety clearances. We found no BMRCL notice.</p><span class="src">Search summary of a trial-run report</span></div></div>
+<div class="nd"><em>Dec 2027</em><i class="dot" style="--c:var(--pink)"></i><div><b>Quietly pushed again</b><p>Deccan Herald reported the KR Puram to Silk Board date moving from September to December 2027. We read the headline only.</p><span class="src">Deccan Herald (headline)</span></div></div>
+<div class="nd"><em>Mar 2028</em><i class="dot" style="--c:var(--pink)"></i><div><b>The airport link</b><p>Swarajya's August headline puts full airport connectivity at March 2028, a different stretch.</p><span class="src">Swarajya (Aug 2026, headline)</span></div></div>
 </div>
-<div class="cmp">
-<div><span class="k">Stretch</span><span>Central Silk Board to KR Puram, the first phase</span><span>The same first phase, then the link on to the airport</span></div>
-<div><span class="k">Why</span><span>No reason given in the 2025 report we read</span><span>None in the headline; Goodreturns (undated) cites construction around some stations</span></div>
-<div><span class="k">Also noted</span><span>Goodreturns, undated, says the first phase was pushed to March 2027</span><span>So 2027 for the first phase and 2028 for the airport are both in print; we found no BMRCL notice</span></div>
-</div>
-<p class="note">We found no new Blue Line report between 14 and 16 December. OneIndia and ThePrint headlines carry the deputy chief minister's December 2027 for the 175 km network, a different measure from the airport link. Check BMRCL's notices before you plan around a date. We read these as summaries.</p>
-</div><div class="folio"><span>Then and now</span><span>05</span></div></div>`),
+<p class="note">These dates disagree, and the 2027 ones are measured against different things. Check BMRCL's notices before you plan around any of them. We read these as summaries.</p>
+</div><div class="folio"><span>Timeline</span><span>05</span></div></div>`),
     page("06-briefs", "Desk Briefs", `<div class="page briefs-pg"><div class="pin">
 <span class="lbl c" style="--c:var(--green)">City desk</span>
 <h3 class="hd">Around town</h3>
 <div class="grid">
-<div class="brief"><span class="where">Metro</span><b>No news on the underground</b><p>Nothing new on the Pink Line between 14 and 16 December. The latest we found is Swarajya, 5 December: a May 2027 target, with trials under way per a Goodreturns headline. Pictured is KR Market, an existing station.</p><div class="shot"><img class="photo" src="%photo:blr-kr-market%" alt="Krishna Rajendra Market metro station entrance"><span class="cap">KR Market station · Gpkp, CC BY-SA 4.0</span></div><span class="src">Swarajya, 5 Dec; Goodreturns</span></div>
-<div class="brief"><span class="where">City vote</span><b>Fifteen February, no more</b><p>The Supreme Court set 15 February 2027 as the last date for the five corporation polls and said the ward lines would not be redrawn, The Reader and Vartha Bharati report. The Commission must file a schedule.</p><span class="src">The Reader; Vartha Bharati; Khanlist</span></div>
-<div class="brief"><span class="where">Football</span><b>Top of the table</b><p>Bengaluru FC beat Mohun Bagan SG 1–0 away on 9 December, Khel Now and myKhel report. One Khel Now piece puts East Bengal at the Kanteerava today, Thursday 17 December; it names no kick-off time, so confirm it.</p><span class="src">Khel Now; myKhel</span></div>
-<div class="brief"><span class="where">Civic</span><b>A plot on JC Road</b><p>Urban Acres reported on 16 December that a vacant plot on JC Road has become a dumping ground for construction waste. The Central City Corporation has promised to clear it, with no date given.</p><span class="src">Urban Acres, 16 Dec</span></div>
+<div class="brief"><span class="where">Metro</span><b>A fare review, a time limit</b><p>A Deccan Herald report dated 19 December says MP Tejasvi Surya asked BMRCL for a fresh fare committee. Separately BMRCL said riders may stay 230 minutes in the network.</p><div class="shot"><img class="photo" src="%photo:blr-kr-market%" alt="Krishna Rajendra Market metro station entrance"><span class="cap">KR Market station · Gpkp, CC BY-SA 4.0</span></div><span class="src">Deccan Herald</span></div>
+<div class="brief"><span class="where">City vote</span><b>March, not February</b><p>The State Election Commission offered the Supreme Court two timetables, with polling on 22 February or 12 March, The Reader and Indian Opinion report. The Court's own target was 15 February.</p><span class="src">The Reader; Indian Opinion; Deccan Herald</span></div>
+<div class="brief"><span class="where">Football</span><b>Three-all at the Kanteerava</b><p>Bengaluru FC came back from two goals down to draw 3–3 with East Bengal on 17 December, Khel Now reports. Next is Punjab FC on 22 December; the summary gave no venue.</p><span class="src">Khel Now; ESPN India</span></div>
+<div class="brief"><span class="where">Startups</span><b>Two raises, a day early</b><p>YourStory's 16 December roundup has Kello closing a $3.71 million seed led by Peak XV, and Dynolt a $5 million pre-Series A led by Transition VC. We found no roundup for 17 to 20 December.</p><span class="src">YourStory, 16 Dec</span></div>
 </div>
 </div><div class="folio"><span>City desk</span><span>06</span></div></div>`),
     page("07-claim-check", "Claim Check", `<div class="page cc"><div class="pin">
@@ -368,39 +369,39 @@ export const CITY_EDITION: StudioSection = {
 <h3 class="hd">Five claims, five verdicts</h3>
 <p class="stand">What was said this week, who said it, and how far our own reading got. A stamp rates our reading, not the claim.</p>
 <div class="list">
-<div class="row"><div><span class="k">Claim · The deadline</span><b>The polls must be held by 31 December</b><p>The Court set that on 17 July. On 14 December, reports say, it moved the finish to 15 February 2027 and refused more time.</p></div><div class="stamp" style="--c:var(--pink)">Overtaken</div></div>
-<div class="row"><div><span class="k">Claim · The wards</span><b>The ward lines can be redrawn</b><p>The Commission raised it. The summaries we read say the Court said there was no question of redrawing. We read no order.</p></div><div class="stamp" style="--c:var(--blue)">Reported out</div></div>
-<div class="row"><div><span class="k">Claim · The voter list</span><b>The revised list is ready</b><p>The Election Commission of India said it had sent the list on. The state and the State Commission reported a technical glitch opening it.</p></div><div class="stamp" style="--c:var(--yellow)">Unsettled</div></div>
-<div class="row"><div><span class="k">Claim · The football</span><b>Bengaluru FC are top of the ISL</b><p>Khel Now and myKhel said so after the 9 December win. We found no later result, so the table may have moved.</p></div><div class="stamp" style="--c:var(--green)">Held up</div></div>
-<div class="row"><div><span class="k">Claim · The underground Pink Line</span><b>It opens in May 2027</b><p>Swarajya reported that target on 5 December; Deccan Herald's older one was December 2026. We found no BMRCL notice.</p></div><div class="stamp" style="--c:var(--purple)">Dates differ</div></div>
+<div class="row"><div><span class="k">Claim · The date</span><b>The polls will be done by 15 February</b><p>The Court's target. On 17 December, reports say, the Commission told it the work can finish only by 16 March.</p></div><div class="stamp" style="--c:var(--pink)">Contested</div></div>
+<div class="row"><div><span class="k">Claim · The schedule</span><b>The Commission filed by 16 December</b><p>The Court had asked for it by then. One summary says the papers came on 17 December, and the rolls were verified only on the 16th.</p></div><div class="stamp" style="--c:var(--yellow)">Late, per one report</div></div>
+<div class="row"><div><span class="k">Claim · The underground Pink Line</span><b>Trials have reached Dairy Circle</b><p>A Deccan Herald headline says the southbound trial runs went on from Pottery Town. Reports put the start of trials on 5 December, between SG Palya and Shivajinagar.</p></div><div class="stamp" style="--c:var(--blue)">Headline only</div></div>
+<div class="row"><div><span class="k">Claim · The football</span><b>Bengaluru FC are still top of the ISL</b><p>One summary said so after the 3–3 draw on 17 December. We read no table, so a rival may have drawn level.</p></div><div class="stamp" style="--c:var(--green)">Held up, one source</div></div>
+<div class="row"><div><span class="k">Claim · The metro rule</span><b>A rider may stay 230 minutes in the network</b><p>Deccan Herald reports BMRCL said so after a rider complained of a fine; the limit in one station is 60 minutes.</p></div><div class="stamp" style="--c:var(--purple)">Held up</div></div>
 </div>
-<p class="foot">No page could be opened, so every verdict rests on search summaries and headlines. Sources: The Reader · Khanlist · Vartha Bharati · Deccan Herald · Khel Now · myKhel · Swarajya.</p>
+<p class="foot">No page could be opened, so every verdict rests on search summaries and headlines. Sources: Deccan Herald · The Reader · Indian Opinion · Particle · Khel Now · ESPN India · The South First.</p>
 </div><div class="folio"><span>Claim check</span><span>07</span></div></div>`),
     page("08-two-reports", "Two Reports", `<div class="page two"><div class="pin">
 <div class="band"><img class="photo" src="%photo:blr-viaduct%" alt="Traffic under the Namma Metro viaduct near Jayadeva Hospital"><span class="cap">Illustration only: traffic under the metro viaduct at Jayadeva Hospital · Gpkp, CC BY-SA 4.0</span></div>
-<h3 class="hd">The city vote: what comes next?</h3>
+<h3 class="hd">The city vote: polling day or finish line?</h3>
 <div class="claim">
-<p class="what"><b>What must the Commission do now?</b> After the 14 December hearing, the reports we read name two different next steps.</p>
+<p class="what"><b>When would the Commission hold the polls?</b> The reports about the 17 December papers quote two pairs of dates for the same two timetables. We found no outlet that says they conflict.</p>
 <div class="vs">
-<div class="side"><strong>Due 16 Dec</strong><span>a detailed election schedule · one report</span></div>
+<div class="side"><strong>22 Feb or 12 Mar</strong><span>polling day · The Reader, Indian Opinion</span></div>
 <span class="or">or</span>
-<div class="side"><strong>Back 18 Jan</strong><span>the case listed again in 2027 · another report</span></div>
+<div class="side"><strong>28 Feb or 16 Mar</strong><span>the process complete · Deccan Herald</span></div>
 </div>
-<p class="what">They may both be true, a schedule soon and a hearing later. The summaries do not say, and we found no filing.</p>
+<p class="what">Both can be true: the first date is polling day, the second the day the whole process ends. Indian Opinion also gives 15 March for counting on the later plan.</p>
 </div>
 <div class="claim">
-<p class="what"><b>When was the hearing?</b> The outlets give different days.</p>
+<p class="what"><b>How much time does it need?</b> The Commission's request has changed in size between hearings.</p>
 <div class="vs">
-<div class="side"><strong>10 Dec</strong><span>a Deccan Herald headline, ahead of the hearing</span></div>
-<span class="or">or</span>
-<div class="side"><strong>14 Dec</strong><span>The Hans India and the outcome reports</span></div>
+<div class="side"><strong>3 months</strong><span>the extra time it asked for · The Hans India, 12 Dec</span></div>
+<span class="or">then</span>
+<div class="side"><strong>68 days</strong><span>from a start date · Deccan Herald, Particle</span></div>
 </div>
 </div>
-<p class="rule-note">Khanlist says the authority told the Court on 9 December that it was ready, so there may have been more than one hearing. Page 11 tracks the deadlines; page 07 checks the week's claims.</p>
+<p class="rule-note">Different measures, not necessarily a change of mind. Page 11 tracks the deadlines; page 07 checks the week's claims. We read these as summaries and found no filing.</p>
 </div><div class="folio"><span>Two readings</span><span>08</span></div></div>`),
     page("09-line", "The Line", `<div class="page line-pg"><div class="pin">
 <span class="lbl c" style="--c:var(--pink)">On the line</span>
-<h3 class="hd">Six stations open, trials under the city</h3>
+<h3 class="hd">Underground trials reach Dairy Circle</h3>
 <svg viewBox="0 0 400 96" role="img" aria-label="The elevated Pink Line, not to scale: Kalena Agrahara, Hulimavu, IIM-B, JP Nagar 4th Phase, Jayadeva Hospital and Tavarekere">
 <line x1="14" y1="44" x2="386" y2="44" stroke="#cf437d" stroke-width="7" stroke-linecap="round"/>
 <g fill="#fdfdfc" stroke="#cf437d" stroke-width="3.5">
@@ -418,31 +419,31 @@ export const CITY_EDITION: StudioSection = {
 </svg>
 <div class="blk">
 <b>What is running</b>
-<p>IBTimes India puts the cost of the elevated Pink Line at about ₹3,470 crore. OneIndia's timetable has weekday trains every 8 minutes at peak and every 10 off-peak, with the Monday first train at 4:55 am from Kalena Agrahara. The underground stretch, Dairy Circle to Nagawara, is a separate job; Goodreturns says its trial runs began on 5 December.</p>
+<p>IBTimes India puts the cost of the elevated Pink Line at about ₹3,470 crore. OneIndia's timetable has weekday trains every 8 minutes at peak and every 10 off-peak. The underground stretch, Dairy Circle to Nagawara, is a separate job of 13.76 km and 12 stations, per a search summary, with the third rail laid as far as Pottery Town.</p>
 </div>
 <div class="blk">
 <b>Three dates, and the one still to come</b>
 <div class="ahead">
 <div style="--c:var(--pink)"><strong>Sat 14 Nov</strong><span>Public service begins on the elevated stretch; 33,409 riders reported</span></div>
-<div style="--c:var(--blue)"><strong>Sat 5 Dec</strong><span>Trial runs on the underground stretch, per a headline</span></div>
-<div style="--c:var(--purple)"><strong>May 2027</strong><span>The opening target Swarajya reported for the underground stretch; Deccan Herald's older one was December 2026</span></div>
+<div style="--c:var(--blue)"><strong>Sat 5 Dec</strong><span>Trial runs begin underground, SG Palya to Shivajinagar, per reports; a headline now has them going south to Dairy Circle</span></div>
+<div style="--c:var(--purple)"><strong>May 2027</strong><span>The opening target reported for the underground stretch; Business Today's August one was March 2027</span></div>
 </div>
 </div>
 <div class="blk">
 <b>What the reports did not say</b>
-<p>Swarajya puts average weekday ridership across the network at about 9.16 lakh, and expects it to pass 10 lakh once the Pink Line opens. That is a network figure, not the Pink Line's. Five weeks on, we found no Pink Line weekday count, fare or last train, so none is printed.</p>
+<p>Swarajya puts average weekday ridership across the network at about 9.16 lakh, and expects it to pass 10 lakh once the Pink Line opens. That is a network figure, not the Pink Line's. Six weeks on, we found no Pink Line weekday count, fare or last train, so none is printed.</p>
 </div>
-<p class="src">Goodreturns · Deccan Herald · IBTimes India · OneIndia · newskarnataka · Swarajya</p>
+<p class="src">Deccan Herald · Goodreturns · The South First · Business Today · IBTimes India · OneIndia · newskarnataka · Swarajya</p>
 </div><div class="folio"><span>On the line</span><span>09</span></div></div>`),
     page("10-questions", "Questions & Answers", `<div class="page qa"><div class="pin">
 <span class="lbl c" style="--c:var(--pink)">Rider questions</span>
 <h3 class="hd">Six questions, one still open</h3>
 <div class="list">
-<div class="item" style="--c:var(--pink)"><span class="q">1</span><div><b>Is it all open?</b><p>The six elevated stations are, since Saturday 14 November. The underground stretch is not: trial runs began on 5 December, and Swarajya reports a May 2027 target.</p><span class="who">Deccan Herald · Goodreturns · Swarajya</span></div></div>
-<div class="item" style="--c:var(--purple)"><span class="q">2</span><div><b>Where does it go?</b><p>Six elevated stations over 7.5 km: Kalena Agrahara, Hulimavu, IIM-B, JP Nagar 4th Phase, Jayadeva Hospital and Tavarekere (also called Suddagunte Palya).</p><span class="who">Construction World · IBTimes India</span></div></div>
-<div class="item" style="--c:var(--green)"><span class="q">3</span><div><b>How often do trains run?</b><p>Every 8 minutes at weekday peak and every 10 off-peak. The first train on Monday left Kalena Agrahara at 4:55 am.</p><span class="who">OneIndia · IBTimes India</span></div></div>
-<div class="item" style="--c:var(--yellow)"><span class="q">4</span><div><b>How many people rode?</b><p>33,409 on the first day, as reported. A BMRCL official expected the pattern to steady by the end of November. Five weeks on, we found no weekday figure.</p><span class="who">newskarnataka · Inshorts</span></div></div>
-<div class="item" style="--c:var(--blue)"><span class="q">5</span><div><b>What will it cost?</b><p>A Goodreturns explainer lists the fare in its headline, but we read only the headline, so no fare is printed. Check BMRCL's notices before you travel.</p><span class="who">Goodreturns, headline only</span></div></div>
+<div class="item" style="--c:var(--pink)"><span class="q">1</span><div><b>Is it all open?</b><p>The six elevated stations are, since Saturday 14 November. The underground stretch is not: trials began on 5 December and a headline has them at Dairy Circle. The target is May 2027, per Swarajya.</p><span class="who">Deccan Herald · The South First · Swarajya</span></div></div>
+<div class="item" style="--c:var(--purple)"><span class="q">2</span><div><b>How long can I stay inside?</b><p>Up to 230 minutes in the network and 60 minutes inside a single station, BMRCL clarified after a rider complained of a fine.</p><span class="who">Deccan Herald (headline)</span></div></div>
+<div class="item" style="--c:var(--green)"><span class="q">3</span><div><b>How often do trains run?</b><p>On the Pink Line, every 8 minutes at weekday peak and every 10 off-peak, in OneIndia's timetable from the opening week.</p><span class="who">OneIndia · IBTimes India</span></div></div>
+<div class="item" style="--c:var(--yellow)"><span class="q">4</span><div><b>How many people rode?</b><p>33,409 on the first day, as reported. Six weeks on, we found no weekday figure for the Pink Line.</p><span class="who">newskarnataka · Inshorts</span></div></div>
+<div class="item" style="--c:var(--blue)"><span class="q">5</span><div><b>Will fares change?</b><p>MP Tejasvi Surya has asked for a fresh fare committee, citing errors in the earlier sums. We found no change announced. A report puts the cap on the 2025 rise at 71.42%.</p><span class="who">Deccan Herald (19 Dec) · a fare-panel report in a search summary</span></div></div>
 <div class="item" style="--c:var(--pink)"><span class="q">6</span><div><b>Can I change to another line?</b><p>Yes, at Jayadeva Hospital, a multi-tier station where the Pink Line meets the Yellow Line towards Electronic City.</p><span class="who">OneIndia · Swarajya</span></div></div>
 </div>
 </div><div class="folio"><span>Rider questions</span><span>10</span></div></div>`),
@@ -455,77 +456,77 @@ export const CITY_EDITION: StudioSection = {
 <div class="tr"><em>Jan 2026</em><b>30 June</b><span class="st" style="--c:var(--pink)">Missed</span><span class="nt">The Court's first date for the polls.</span></div>
 <div class="tr"><em>May 2026</em><b>31 Aug</b><span class="st" style="--c:var(--pink)">Missed</span><span class="nt">September refused; called the last extension.</span></div>
 <div class="tr"><em>17 Jul 2026</em><b>31 Dec</b><span class="st" style="--c:var(--yellow)">Overtaken</span><span class="nt">Moved for the revision of the rolls; the Chief Justice warned of no more excuses.</span></div>
-<div class="tr now"><em>14 Dec 2026</em><b>15 Feb 2027</b><span class="st" style="--c:var(--green)">In force</span><span class="nt">Set after the Commission asked for more time; nothing beyond it, reports say.</span></div>
-<div class="tr"><em>16 Dec 2026</em><b>Schedule</b><span class="st" style="--c:var(--blue)">One report</span><span class="nt">A detailed election schedule due, per one report. We found no filing.</span></div>
-<div class="tr"><em>18 Jan 2027</em><b>Hearing</b><span class="st" style="--c:var(--blue)">One report</span><span class="nt">The case listed again, per another report.</span></div>
+<div class="tr"><em>14 Dec 2026</em><b>15 Feb 2027</b><span class="st" style="--c:var(--pink)">Contested</span><span class="nt">The Court's last date; on 17 December the Commission said it cannot meet it.</span></div>
+<div class="tr"><em>16 Dec 2026</em><b>Schedule</b><span class="st" style="--c:var(--yellow)">Late</span><span class="nt">Due from the Commission; reports say it came on the 17th.</span></div>
+<div class="tr now"><em>17 Dec 2026</em><b>22 Feb or 12 Mar</b><span class="st" style="--c:var(--blue)">Proposed</span><span class="nt">Polling dates in the two timetables; finishing 28 February or 16 March.</span></div>
 </div>
 <div class="nx">
-<div style="--c:var(--green)"><b>Ruled out</b><span>Redrawing the ward lines, and any date past 15 February, as the reports read.</span></div>
-<div style="--c:var(--yellow)"><b>Still open</b><span>The revised voter list: sent on by the Election Commission of India, but a glitch opening it, per the state.</span></div>
+<div style="--c:var(--green)"><b>Next to watch</b><span>Whether the Court takes one of the two timetables or holds the Commission to 15 February. No order was reported when we searched.</span></div>
+<div style="--c:var(--yellow)"><b>Still open</b><span>The revised voter list: the Commission says it checked the final data only on 16 December, after a disk fault, per the reports.</span></div>
 </div>
-<p class="src">The Reader · Khanlist · Vartha Bharati · Deccan Herald · Free Press Journal · Verdictum · Lawbeat · The Hans India (headlines and summaries)</p>
+<p class="src">Deccan Herald · The Reader · Indian Opinion · Particle · The News Minute · The Hans India (headlines and summaries)</p>
 </div><div class="folio"><span>Civic tracker</span><span>11</span></div></div>`),
     page("12-glossary", "Terms of the Week", `<div class="page gl"><div class="pin">
 <span class="lbl c" style="--c:var(--blue)">Terms of the week</span>
 <h3 class="hd">Eight words, in plain language</h3>
 <p class="stand">The words in this week's reports that a reader is expected to know already. Each says what it means and where it turned up.</p>
 <div class="terms">
-<div class="term" style="--c:var(--purple)"><span class="ab">GBA</span><b>Greater Bengaluru Authority</b><p>The body that replaced the BBMP in September 2025 and split the city into five corporations. It told the Court on 9 December it was ready for polls.</p><span class="seen">Seen: p. 11 · Deccan Herald; The South First</span></div>
-<div class="term" style="--c:var(--yellow)"><span class="ab">SEC</span><b>State Election Commission</b><p>The body that runs the civic polls. It asked the Supreme Court for more time to prepare the voter rolls, and was refused.</p><span class="seen">Seen: p. 04, p. 08 · The Reader; The Hans India</span></div>
-<div class="term" style="--c:var(--green)"><span class="ab">SIR</span><b>Special Intensive Revision</b><p>A fresh revision of the voter list. The Court cited the one under way in Karnataka when it moved the poll date.</p><span class="seen">Seen: p. 11 · Scroll (headline)</span></div>
-<div class="term" style="--c:var(--blue)"><span class="ab">Roll</span><b>Ward-wise voter list</b><p>The list of voters for one ward. The Commission says it must split the city's list ward by ward before a poll can be held.</p><span class="seen">Seen: p. 08 · The Hans India</span></div>
+<div class="term" style="--c:var(--purple)"><span class="ab">GBA</span><b>Greater Bengaluru Authority</b><p>The body that replaced the BBMP and split the city into five corporations. The polls are for the councils of those five.</p><span class="seen">Seen: p. 04, p. 11 · Deccan Herald; The Hans India</span></div>
+<div class="term" style="--c:var(--yellow)"><span class="ab">SEC</span><b>State Election Commission</b><p>The body that runs the civic polls. It asked the Supreme Court for more time to prepare the voter rolls.</p><span class="seen">Seen: p. 04, p. 08 · The Reader; The Hans India</span></div>
+<div class="term" style="--c:var(--green)"><span class="ab">Affidavit</span><b>A sworn written statement</b><p>What the Commission filed in court on 17 December, setting out its two timetables and the days each step takes.</p><span class="seen">Seen: p. 04, p. 08 · Deccan Herald</span></div>
+<div class="term" style="--c:var(--blue)"><span class="ab">Roll</span><b>Ward-wise voter list</b><p>The list of voters for one ward. The Commission says it must split the city's list ward by ward before a poll can be held.</p><span class="seen">Seen: p. 04, p. 11 · The Hans India</span></div>
 <div class="term" style="--c:var(--pink)"><span class="ab">CBTC</span><b>Communications-Based Train Control</b><p>Signalling in which trains and the control centre talk constantly, so trains can run close together, even driverless. BMRCL has in-principle approval for it.</p><span class="seen">Seen: p. 05, p. 09 · Construction World</span></div>
 <div class="term" style="--c:var(--blue)"><span class="ab">2A</span><b>Phase 2A, Namma Metro</b><p>The Blue Line's first stretch, Central Silk Board to KR Puram. The part on to the airport is Phase 2B.</p><span class="seen">Seen: p. 05 · Goodreturns; Swarajya</span></div>
-<div class="term" style="--c:var(--yellow)"><span class="ab">Bench</span><b>The judges hearing a case</b><p>The group of judges who sit together on one case. The 14 December hearing was before a bench led by Chief Justice Surya Kant, reports say.</p><span class="seen">Seen: p. 04 · The Reader; Vartha Bharati</span></div>
-<div class="term" style="--c:var(--pink)"><span class="ab">Relist</span><b>Put back on the court's list</b><p>When a court sets a case down for another hearing. One report says this case was listed again for 18 January 2027.</p><span class="seen">Seen: p. 08, p. 11 · a Reader summary</span></div>
+<div class="term" style="--c:var(--yellow)"><span class="ab">3rd rail</span><b>The power rail beside the track</b><p>The rail that feeds the train its power in a tunnel, in place of overhead wires. It is laid as far as Pottery Town, a summary says.</p><span class="seen">Seen: p. 09 · a trial-run summary</span></div>
+<div class="term" style="--c:var(--pink)"><span class="ab">Trial</span><b>A trial run</b><p>A train running the line with no passengers, to test track, signals and power before the safety body clears it. It comes before the opening, not as the opening.</p><span class="seen">Seen: p. 05, p. 09 · Goodreturns; The South First</span></div>
 </div>
 </div><div class="folio"><span>Terms of the week</span><span>12</span></div></div>`),
     page("13-scoreboard", "Scoreboard", `<div class="page score"><div class="pin">
 <div class="ph"><img class="photo" src="%photo:blr-chinnaswamy%" alt="M. Chinnaswamy Stadium from the stands"><span class="cap">The Chinnaswamy, home ground of RCB; Bengaluru FC play at the Kanteerava · Visdaviva, CC BY-SA 3.0</span></div>
 <span class="lbl c" style="--c:var(--yellow)">Field &amp; ground</span>
-<h3 class="hd">Top of the table, 1–0 away</h3>
+<h3 class="hd">Three-all, from two down</h3>
 <div class="card">
-<div class="top"><span>Indian Super League</span><span>Away match</span></div>
+<div class="top"><span>Indian Super League</span><span>Home match</span></div>
 <div class="rows">
-<div class="row"><span>Result</span><span>Mohun Bagan SG 0–1 Bengaluru FC</span></div>
-<div class="row"><span>Ground</span><span>Kolkata, Wed 9 Dec</span></div>
-<div class="row"><span>Goal</span><span>One, for Bengaluru; we could not read who scored it</span></div>
-<div class="row"><span>The table</span><span>Top after the win and unbeaten in seven games; the home side's unbeaten run ended (myKhel; Khel Now)</span></div>
+<div class="row"><span>Result</span><span>Bengaluru FC 3–3 East Bengal</span></div>
+<div class="row"><span>Ground</span><span>Kanteerava, Bengaluru, Thu 17 Dec</span></div>
+<div class="row"><span>Goals</span><span>Three for Bengaluru after trailing by two; the summaries name the scorers inconsistently, so we print none</span></div>
+<div class="row"><span>The table</span><span>Still top, per one summary; we read no table (Khel Now)</span></div>
 </div>
 </div>
 <div class="card">
 <div class="top"><span>Recent games</span><span>Bengaluru FC</span></div>
 <div class="rows">
-<div class="row"><span>6 Nov</span><span>Won 2–1 at FC Goa, in stoppage time</span></div>
 <div class="row"><span>20 Nov</span><span>Won 2–0 v Mumbai City, at home</span></div>
 <div class="row"><span>4 Dec</span><span>Won 2–1 at Odisha FC</span></div>
-<div class="row"><span>9 Dec</span><span>Won 1–0 at Mohun Bagan SG</span></div>
-<div class="row"><span>Next</span><span>East Bengal at the Kanteerava, Thu 17 Dec, per one Khel Now piece; no kick-off time, no second source</span></div>
+<div class="row"><span>9 Dec</span><span>Won 1–0 at Mohun Bagan SG, from an own goal, per one summary</span></div>
+<div class="row"><span>17 Dec</span><span>Drew 3–3 with East Bengal, at home</span></div>
+<div class="row"><span>Next</span><span>Punjab FC on Tue 22 Dec, per one match summary; it names no venue or kick-off time</span></div>
 </div>
 </div>
 <p class="src">Khel Now · myKhel · ESPN India</p>
 </div><div class="folio"><span>Field &amp; ground</span><span>13</span></div></div>`),
     page("14-week-ahead", "Week Ahead", `<div class="page week"><div class="pin">
-<span class="lbl c" style="--c:var(--purple)">The week ahead</span>
-<h3 class="hd">A match, two gigs, Christmas Eve</h3>
+<span class="lbl c" style="--c:var(--purple)">The days ahead</span>
+<h3 class="hd">A match, Christmas, New Year's Eve</h3>
 <div class="days">
-<div class="day"><span class="dn">Thu</span><span class="dd">17</span><span class="ev" style="--c:var(--green)">Bengaluru FC v East Bengal (one report)</span></div>
-<div class="day"><span class="dn">Fri</span><span class="dd">18</span><span class="ev" style="--c:var(--pink)">Sunburn Arena (listing)</span></div>
-<div class="day"><span class="dn">Sat</span><span class="dd">19</span></div>
-<div class="day"><span class="dn">Sun</span><span class="dd">20</span><span class="ev" style="--c:var(--pink)">Lucky Ali live (listing)</span><span class="ev" style="--c:var(--purple)">Reader's page deadline</span></div>
-<div class="day"><span class="dn">Mon</span><span class="dd">21</span><span class="ev" style="--c:var(--purple)">Next edition</span></div>
-<div class="day"><span class="dn">Tue</span><span class="dd">22</span></div>
-<div class="day"><span class="dn">Wed</span><span class="dd">23</span></div>
+<div class="day"><span class="dn">Mon</span><span class="dd">21</span></div>
+<div class="day"><span class="dn">Tue</span><span class="dd">22</span><span class="ev" style="--c:var(--green)">Bengaluru FC v Punjab FC (one report)</span></div>
+<div class="day"><span class="dn">Wed</span><span class="dd">23</span><span class="ev" style="--c:var(--purple)">Reader's page deadline</span></div>
+<div class="day"><span class="dn">Thu</span><span class="dd">24</span><span class="ev" style="--c:var(--purple)">Next edition</span><span class="ev" style="--c:var(--pink)">Christmas Eve at CUR8</span></div>
+<div class="day"><span class="dn">Fri</span><span class="dd">25</span><span class="ev" style="--c:var(--pink)">Darshan Raval tour (listing)</span></div>
+<div class="day"><span class="dn">Sat</span><span class="dd">26</span><span class="ev" style="--c:var(--pink)">Candlelight, UB City (listing)</span></div>
+<div class="day"><span class="dn">Sun</span><span class="dd">27</span></div>
 </div>
 <div class="later">
-<div><em>Thu 17 Dec</em><span><b>Bengaluru FC v East Bengal</b>At the Kanteerava, per one Khel Now piece; it gives no kick-off time, so confirm with the club</span></div>
-<div><em>Fri 18 Dec</em><span><b>Sunburn Arena with DJ Snake</b>At NICE Grounds, tickets from ₹2,000, per an aggregator listing; confirm with the seller</span></div>
-<div><em>Sun 20 Dec</em><span><b>Lucky Ali live</b>From 7:30 pm at Ranch, Big Banyan Vineyard, tickets from ₹1,199, per a listing</span></div>
-<div><em>Thu 24 Dec</em><span><b>Christmas Eve at CUR8</b>Live music and a Christmas feast, on the Four Seasons Bengaluru's own page; book with the hotel</span></div>
-<div><em>Mon 18 Jan 2027</em><span><b>The city vote, back in court</b>One report says the case is listed again; the 15 February last date stands until then</span></div>
+<div><em>Tue 22 Dec</em><span><b>Bengaluru FC v Punjab FC</b>Per one match summary; it names no venue or kick-off time, so confirm with the club</span></div>
+<div><em>Thu 24 Dec</em><span><b>Christmas Eve at CUR8</b>Live music and a Christmas feast, on the Four Seasons Bengaluru's own page, carried from last issue; book with the hotel</span></div>
+<div><em>Fri 25–Sun 27 Dec</em><span><b>Darshan Raval's Love Letters tour</b>At the Bhartiya Mall of Bengaluru, several slots, tickets from ₹1,499, per a listing; confirm with the seller</span></div>
+<div><em>Sat 26 Dec</em><span><b>Candlelight Open Air: Christmas Classics</b>At UB City from 6:30 pm, tickets from ₹1,499, per a listing</span></div>
+<div><em>Thu 31 Dec</em><span><b>New Year's Eve</b>Parties listed include Godavari Heritage from 8 pm, Sensation 2027 at Grand Mercure Gopalan Mall and Skyfest NYE 2027; confirm each with its seller</span></div>
 </div>
-<p class="src">Four Seasons Bengaluru · Khel Now · allevents.in and Local Samosa listings (read through search summaries). Two listings used last time, a theatre festival and Ilaiyaraaja, now disagree on dates with newer ones, so they are left out.</p>
-</div><div class="folio"><span>The week ahead</span><span>14</span></div></div>`),
+<p class="src">Four Seasons Bengaluru · Khel Now · concerts50.com, District and allevents.in listings (read through search summaries). We found no confirmed dates for park or exhibition events this time, so none are printed.</p>
+</div><div class="folio"><span>The days ahead</span><span>14</span></div></div>`),
     page("15-reader", "Reader's Page", `<div class="page reader"><div class="pin">
 <div class="top">
 <figure class="shot"><img class="photo" src="%photo:blr-pink-line%" alt="Pink Line route map above the doors inside a metro coach"><figcaption class="cap">Your photograph goes here. Sample: the Pink Line map in a coach · Mallikarjunasj, CC BY-SA 3.0</figcaption></figure>
@@ -546,7 +547,7 @@ export const CITY_EDITION: StudioSection = {
 <p>End where it ended for you. It doesn't need a moral.</p>
 </div>
 <div class="send">
-<div><b>Send yours</b><span>About 300 words and up to three photographs you took, with your name and neighbourhood. In by Sunday 20 December for Issue 12.</span></div>
+<div><b>Send yours</b><span>About 300 words and up to three photographs you took, with your name and neighbourhood. In by Wednesday 23 December for Issue 13.</span></div>
 <div><b>Before it prints</b><span>The desk checks names, places, dates and figures, and shows you the page first. Your words and your photographs stay yours.</span></div>
 </div>
 </div><div class="folio"><span>Reader's page</span><span>15</span></div></div>`),
@@ -554,21 +555,21 @@ export const CITY_EDITION: StudioSection = {
 <span class="lbl">Sources &amp; credits</span>
 <h3 class="hd">Where this came from</h3>
 <div class="cols">
-<div><b>p. 03 · By the numbers</b>The Reader; Khanlist; Vartha Bharati (summaries); Deccan Herald; Free Press Journal; The Hans India (summaries); Khel Now; myKhel; newskarnataka (Pink Line); Swarajya, 5 Dec; Goodreturns (headline)</div>
-<div><b>p. 04 · The vote</b>The Reader; Khanlist; Vartha Bharati; Deccan Herald (headline on the hearing); The Hans India (headline, 14 Dec)</div>
-<div><b>p. 05 · Then and now</b>Asianet Newsable (the 2025 aim for the Blue Line); Swarajya (headline, Aug 2026, March 2028); Goodreturns (March 2027; undated); OneIndia and ThePrint (headlines, 175 km by December 2027)</div>
-<div><b>p. 06 · City desk</b>Swarajya, 5 Dec, and Goodreturns (Pink Line underground); The Reader, Vartha Bharati and Khanlist (the Court); Khel Now and myKhel (BFC); Urban Acres, 16 Dec (JC Road)</div>
-<div><b>p. 07 · Claim check</b>The Reader; Khanlist; Vartha Bharati; Deccan Herald; Khel Now; myKhel; Swarajya</div>
-<div><b>p. 08 and 11 · The city vote</b>Vartha Bharati; The Reader; Khanlist (hearing on 9 December, readiness); Deccan Herald (hearing headline; earlier deadlines); The Hans India; Free Press Journal; Verdictum; Lawbeat; Siasat</div>
-<div><b>p. 09–10 · The line</b>Goodreturns (headlines); IBTimes India (cost, first train); OneIndia (timetable); Deccan Herald; The Week (PTI); Construction World; Inshorts; newskarnataka; Swarajya</div>
-<div><b>p. 12 · Terms of the week</b>The Reader; Vartha Bharati; The Hans India; Scroll (headline); Construction World; Goodreturns; Swarajya; Deccan Herald; The South First</div>
-<div><b>p. 13 · Field &amp; ground</b>Khel Now; myKhel; ESPN India; PTI via ThePrint and Asianet Newsable (the 4 Dec game, carried)</div>
-<div><b>p. 14 · The week ahead</b>Four Seasons Bengaluru (its own event page); Khel Now; allevents.in and Local Samosa (listings, read through search summaries)</div>
-<div><b>Photographs</b>Wikimedia Commons. p. 01 Town Hall: Harvinder Chandigarh (CC BY 4.0). p. 04 Vidhana Soudha: Sai23ganesh (CC BY-SA 4.0). p. 06 KR Market station: Gpkp (CC BY-SA 4.0). p. 08 Jayadeva viaduct: Gpkp (CC BY-SA 4.0). p. 13 Chinnaswamy: Visdaviva (CC BY-SA 3.0). p. 15 sample, Pink Line map: Mallikarjunasj (CC BY-SA 3.0).</div>
+<div><b>p. 03 · By the numbers</b>Deccan Herald; The Reader; Particle; The News Minute (headline); Khel Now; ESPN India; YourStory, 16 Dec (Kello)</div>
+<div><b>p. 04 · The vote</b>Deccan Herald (the Commission's papers; two schedules; 68 days); The Reader; Indian Opinion; Particle; The News Minute (headline); News Dive, 17 Dec</div>
+<div><b>p. 05 · Timeline</b>Asianet Newsable (the 2025 aim); The Daily Jagran (headline); Goodreturns (March 2027, undated); a trial-run report seen only in a search summary; Deccan Herald (headline, December 2027); Swarajya (headline, Aug 2026)</div>
+<div><b>p. 06 · City desk</b>Deccan Herald (fare review, 19 Dec; 230-minute rule); The Reader and Indian Opinion (the vote); Khel Now and ESPN India (BFC); YourStory, 16 Dec (Kello, Dynolt)</div>
+<div><b>p. 07 · Claim check</b>Deccan Herald; The Reader; Indian Opinion; Particle; Khel Now; ESPN India; The South First</div>
+<div><b>p. 08 and 11 · The city vote</b>The Reader; Indian Opinion; Deccan Herald; Particle; The Hans India (12 Dec); The News Minute; Free Press Journal; Siasat</div>
+<div><b>p. 09–10 · The line</b>Deccan Herald (headlines); The South First and Goodreturns (trial start); Business Today (Aug 2026); IBTimes India (cost); OneIndia (timetable); a fare-panel report seen in a search summary (2025 fare cap); Construction World; Inshorts; newskarnataka; Swarajya</div>
+<div><b>p. 12 · Terms of the week</b>Deccan Herald; The Reader; The Hans India; Construction World; Goodreturns; Swarajya; The South First; Wikipedia</div>
+<div><b>p. 13 · Field &amp; ground</b>Khel Now; myKhel; ESPN India</div>
+<div><b>p. 14 · The days ahead</b>Four Seasons Bengaluru (its own event page); Khel Now; concerts50.com, District and allevents.in (listings, read through search summaries)</div>
+<div><b>Photographs</b>Wikimedia Commons, carried from earlier issues because Commons could not be reached this run. p. 01 Town Hall: Harvinder Chandigarh (CC BY 4.0). p. 04 Vidhana Soudha: Sai23ganesh (CC BY-SA 4.0). p. 06 KR Market station: Gpkp (CC BY-SA 4.0). p. 08 Jayadeva viaduct: Gpkp (CC BY-SA 4.0). p. 13 Chinnaswamy: Visdaviva (CC BY-SA 3.0). p. 15 sample, Pink Line map: Mallikarjunasj (CC BY-SA 3.0).</div>
 </div>
 <div class="made">
 <span><b>How this was made.</b> Gathered through a news search and checked against at least one report for each item; none of the reports could be opened this week, so every item rests on search summaries and headlines. Summarised in our own words; no article text or press photographs were reused.</span>
-<span>Atlas Bengaluru · a sample city edition · Week 51, 2026</span>
+<span>Atlas Bengaluru · a sample city edition · Week 52, 2026</span>
 </div>
 </div><div class="folio"><span>Colophon</span><span>16</span></div></div>`),
   ],
