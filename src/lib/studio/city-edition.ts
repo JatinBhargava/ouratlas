@@ -370,9 +370,9 @@ export const CITY_EDITION: StudioSection = {
 <p class="stand">What was said this week, who said it, and how far our own reading got. A stamp rates our reading, not the claim.</p>
 <div class="list">
 <div class="row"><div><span class="k">Claim · The date</span><b>The polls will be done by 15 February</b><p>The Court's target. On 17 December, reports say, the Commission told it the work can finish only by 16 March.</p></div><div class="stamp" style="--c:var(--pink)">Contested</div></div>
-<div class="row"><div><span class="k">Claim · The schedule</span><b>The Commission filed by 16 December</b><p>The Court had asked for it by then. One summary says the papers came on 17 December, and the rolls were verified only on the 16th.</p></div><div class="stamp" style="--c:var(--yellow)">Late, per one report</div></div>
+<div class="row"><div><span class="k">Claim · The schedule</span><b>The Commission filed by 16 December</b><p>The Court had asked for it by then. One summary says the papers came on 17 December, and the rolls were verified only on the 16th.</p></div><div class="stamp" style="--c:var(--yellow)">Late</div></div>
 <div class="row"><div><span class="k">Claim · The underground Pink Line</span><b>Trials have reached Dairy Circle</b><p>A Deccan Herald headline says the southbound trial runs went on from Pottery Town. Reports put the start of trials on 5 December, between SG Palya and Shivajinagar.</p></div><div class="stamp" style="--c:var(--blue)">Headline only</div></div>
-<div class="row"><div><span class="k">Claim · The football</span><b>Bengaluru FC are still top of the ISL</b><p>One summary said so after the 3–3 draw on 17 December. We read no table, so a rival may have drawn level.</p></div><div class="stamp" style="--c:var(--green)">Held up, one source</div></div>
+<div class="row"><div><span class="k">Claim · The football</span><b>Bengaluru FC are still top of the ISL</b><p>One summary said so after the 3–3 draw on 17 December. We read no table, so a rival may have drawn level.</p></div><div class="stamp" style="--c:var(--green)">One source</div></div>
 <div class="row"><div><span class="k">Claim · The metro rule</span><b>A rider may stay 230 minutes in the network</b><p>Deccan Herald reports BMRCL said so after a rider complained of a fine; the limit in one station is 60 minutes.</p></div><div class="stamp" style="--c:var(--purple)">Held up</div></div>
 </div>
 <p class="foot">No page could be opened, so every verdict rests on search summaries and headlines. Sources: Deccan Herald · The Reader · Indian Opinion · Particle · Khel Now · ESPN India · The South First.</p>
@@ -381,23 +381,23 @@ export const CITY_EDITION: StudioSection = {
 <div class="band"><img class="photo" src="%photo:blr-viaduct%" alt="Traffic under the Namma Metro viaduct near Jayadeva Hospital"><span class="cap">Illustration only: traffic under the metro viaduct at Jayadeva Hospital · Gpkp, CC BY-SA 4.0</span></div>
 <h3 class="hd">The city vote: polling day or finish line?</h3>
 <div class="claim">
-<p class="what"><b>When would the Commission hold the polls?</b> The reports about the 17 December papers quote two pairs of dates for the same two timetables. We found no outlet that says they conflict.</p>
+<p class="what"><b>When would the Commission hold the polls?</b> Reports of the 17 December papers quote two pairs of dates for the same two timetables.</p>
 <div class="vs">
-<div class="side"><strong>22 Feb or 12 Mar</strong><span>polling day · The Reader, Indian Opinion</span></div>
+<div class="side"><strong style="font-size:4.4cqw">22 Feb or 12 Mar</strong><span>polling day · The Reader, Indian Opinion</span></div>
 <span class="or">or</span>
-<div class="side"><strong>28 Feb or 16 Mar</strong><span>the process complete · Deccan Herald</span></div>
+<div class="side"><strong style="font-size:4.4cqw">28 Feb or 16 Mar</strong><span>the process complete · Deccan Herald</span></div>
 </div>
-<p class="what">Both can be true: the first date is polling day, the second the day the whole process ends. Indian Opinion also gives 15 March for counting on the later plan.</p>
+<p class="what">Both can be true: the first is polling day, the second the day the whole process ends.</p>
 </div>
 <div class="claim">
-<p class="what"><b>How much time does it need?</b> The Commission's request has changed in size between hearings.</p>
+<p class="what"><b>How much time does it need?</b> Its ask has changed in size.</p>
 <div class="vs">
 <div class="side"><strong>3 months</strong><span>the extra time it asked for · The Hans India, 12 Dec</span></div>
 <span class="or">then</span>
 <div class="side"><strong>68 days</strong><span>from a start date · Deccan Herald, Particle</span></div>
 </div>
 </div>
-<p class="rule-note">Different measures, not necessarily a change of mind. Page 11 tracks the deadlines; page 07 checks the week's claims. We read these as summaries and found no filing.</p>
+<p class="rule-note">Different measures, not necessarily a change of mind. Page 11 tracks the deadlines. We read summaries and found no filing.</p>
 </div><div class="folio"><span>Two readings</span><span>08</span></div></div>`),
     page("09-line", "The Line", `<div class="page line-pg"><div class="pin">
 <span class="lbl c" style="--c:var(--pink)">On the line</span>
@@ -477,8 +477,8 @@ export const CITY_EDITION: StudioSection = {
 <div class="term" style="--c:var(--blue)"><span class="ab">Roll</span><b>Ward-wise voter list</b><p>The list of voters for one ward. The Commission says it must split the city's list ward by ward before a poll can be held.</p><span class="seen">Seen: p. 04, p. 11 · The Hans India</span></div>
 <div class="term" style="--c:var(--pink)"><span class="ab">CBTC</span><b>Communications-Based Train Control</b><p>Signalling in which trains and the control centre talk constantly, so trains can run close together, even driverless. BMRCL has in-principle approval for it.</p><span class="seen">Seen: p. 05, p. 09 · Construction World</span></div>
 <div class="term" style="--c:var(--blue)"><span class="ab">2A</span><b>Phase 2A, Namma Metro</b><p>The Blue Line's first stretch, Central Silk Board to KR Puram. The part on to the airport is Phase 2B.</p><span class="seen">Seen: p. 05 · Goodreturns; Swarajya</span></div>
-<div class="term" style="--c:var(--yellow)"><span class="ab">3rd rail</span><b>The power rail beside the track</b><p>The rail that feeds the train its power in a tunnel, in place of overhead wires. It is laid as far as Pottery Town, a summary says.</p><span class="seen">Seen: p. 09 · a trial-run summary</span></div>
-<div class="term" style="--c:var(--pink)"><span class="ab">Trial</span><b>A trial run</b><p>A train running the line with no passengers, to test track, signals and power before the safety body clears it. It comes before the opening, not as the opening.</p><span class="seen">Seen: p. 05, p. 09 · Goodreturns; The South First</span></div>
+<div class="term" style="--c:var(--yellow)"><span class="ab">3rd rail</span><b>The power rail beside the track</b><p>The rail that feeds the train its power in a tunnel, in place of overhead wires. A summary says it is laid to Pottery Town.</p><span class="seen">Seen: p. 09 · a trial-run summary</span></div>
+<div class="term" style="--c:var(--pink)"><span class="ab">Trial</span><b>A trial run</b><p>A train running the line with no passengers, to test track, signals and power before the safety body clears it.</p><span class="seen">Seen: p. 05, p. 09 · Goodreturns; The South First</span></div>
 </div>
 </div><div class="folio"><span>Terms of the week</span><span>12</span></div></div>`),
     page("13-scoreboard", "Scoreboard", `<div class="page score"><div class="pin">
@@ -490,8 +490,8 @@ export const CITY_EDITION: StudioSection = {
 <div class="rows">
 <div class="row"><span>Result</span><span>Bengaluru FC 3–3 East Bengal</span></div>
 <div class="row"><span>Ground</span><span>Kanteerava, Bengaluru, Thu 17 Dec</span></div>
-<div class="row"><span>Goals</span><span>Three for Bengaluru after trailing by two; the summaries name the scorers inconsistently, so we print none</span></div>
-<div class="row"><span>The table</span><span>Still top, per one summary; we read no table (Khel Now)</span></div>
+<div class="row"><span>Goals</span><span>Three from two down; scorers unclear, none printed</span></div>
+<div class="row"><span>The table</span><span>Still top, per one summary; no table read</span></div>
 </div>
 </div>
 <div class="card">
@@ -499,9 +499,9 @@ export const CITY_EDITION: StudioSection = {
 <div class="rows">
 <div class="row"><span>20 Nov</span><span>Won 2–0 v Mumbai City, at home</span></div>
 <div class="row"><span>4 Dec</span><span>Won 2–1 at Odisha FC</span></div>
-<div class="row"><span>9 Dec</span><span>Won 1–0 at Mohun Bagan SG, from an own goal, per one summary</span></div>
+<div class="row"><span>9 Dec</span><span>Won 1–0 at Mohun Bagan SG (own goal, per one summary)</span></div>
 <div class="row"><span>17 Dec</span><span>Drew 3–3 with East Bengal, at home</span></div>
-<div class="row"><span>Next</span><span>Punjab FC on Tue 22 Dec, per one match summary; it names no venue or kick-off time</span></div>
+<div class="row"><span>Next</span><span>Punjab FC, Tue 22 Dec; one summary, no venue or time</span></div>
 </div>
 </div>
 <p class="src">Khel Now · myKhel · ESPN India</p>
@@ -519,7 +519,7 @@ export const CITY_EDITION: StudioSection = {
 <div class="day"><span class="dn">Sun</span><span class="dd">27</span></div>
 </div>
 <div class="later">
-<div><em>Tue 22 Dec</em><span><b>Bengaluru FC v Punjab FC</b>Per one match summary; it names no venue or kick-off time, so confirm with the club</span></div>
+<div><em>Tue 22 Dec</em><span><b>Bengaluru FC v Punjab FC</b>Per one match summary; no venue or kick-off time, so confirm with the club</span></div>
 <div><em>Thu 24 Dec</em><span><b>Christmas Eve at CUR8</b>Live music and a Christmas feast, on the Four Seasons Bengaluru's own page, carried from last issue; book with the hotel</span></div>
 <div><em>Fri 25–Sun 27 Dec</em><span><b>Darshan Raval's Love Letters tour</b>At the Bhartiya Mall of Bengaluru, several slots, tickets from ₹1,499, per a listing; confirm with the seller</span></div>
 <div><em>Sat 26 Dec</em><span><b>Candlelight Open Air: Christmas Classics</b>At UB City from 6:30 pm, tickets from ₹1,499, per a listing</span></div>
