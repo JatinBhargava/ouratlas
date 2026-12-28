@@ -181,7 +181,7 @@ const CSS = `.page {
 /* 10 By the Hour */
 .hr h3 { font-size: 7.4cqw; }
 .hr .stand { font-size: 2.2cqw; color: var(--muted); max-width: 92%; }
-.hr .chart { border-top: 0.25cqw solid var(--ink); padding-top: 1.4cqw; display: grid; gap: 1.5cqw; }
+.hr .chart { border-top: 0.25cqw solid var(--ink); padding-top: 1.4cqw; display: grid; gap: 2.2cqw; }
 .hr .ruler, .hr .rw { display: grid; grid-template-columns: 21cqw minmax(0, 1fr); gap: 1.6cqw; align-items: center; }
 .hr .ticks { position: relative; height: 2.4cqw; }
 .hr .ticks i { position: absolute; top: 0; left: calc(var(--t) * 100% / 7); transform: translateX(-50%); font-style: normal; font-family: var(--mono); font-size: 1.45cqw; color: var(--muted); letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap; }
@@ -191,9 +191,9 @@ const CSS = `.page {
 .hr .nm { display: grid; gap: 0.2cqw; }
 .hr .nm b { font-family: var(--display); font-weight: 400; font-size: 3cqw; line-height: 1; }
 .hr .nm span { font-family: var(--mono); font-size: 1.4cqw; color: var(--muted); }
-.hr .track { position: relative; height: 7.4cqw; background: linear-gradient(to right, var(--rule) 0.15cqw, transparent 0.15cqw) 0 0 / calc(100% / 7) 100% repeat-x; border-right: 0.15cqw solid var(--rule); }
+.hr .track { position: relative; height: 10cqw; background: linear-gradient(to right, var(--rule) 0.15cqw, transparent 0.15cqw) 0 0 / calc(100% / 7) 100% repeat-x; border-right: 0.15cqw solid var(--rule); }
 .hr .track::after { content: ""; position: absolute; top: 0; bottom: 0; left: calc(400% / 7); width: 0.3cqw; margin-left: -0.15cqw; background: var(--purple); }
-.hr .bar { position: absolute; top: 1cqw; bottom: 1cqw; left: calc(var(--s) * 100% / 7); width: calc(var(--w) * 100% / 7); display: flex; align-items: center; padding: 0 1.2cqw; overflow: hidden; white-space: nowrap; border-radius: 0.8cqw; background: var(--c); color: #fff; font-family: var(--mono); font-size: 1.45cqw; letter-spacing: 0.04em; text-transform: uppercase; z-index: 1; }
+.hr .bar { position: absolute; top: 1.6cqw; bottom: 1.6cqw; left: calc(var(--s) * 100% / 7); width: calc(var(--w) * 100% / 7); display: flex; align-items: center; padding: 0 1.2cqw; overflow: hidden; white-space: nowrap; border-radius: 0.8cqw; background: var(--c); color: #fff; font-family: var(--mono); font-size: 1.45cqw; letter-spacing: 0.04em; text-transform: uppercase; z-index: 1; }
 .hr .bar.off { background: repeating-linear-gradient(135deg, color-mix(in srgb, var(--c) 16%, var(--paper)) 0 0.8cqw, var(--paper) 0.8cqw 1.6cqw); border: 0.25cqw solid var(--c); color: var(--c); font-weight: 600; }
 .hr .also { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2cqw; }
 .hr .also div { display: grid; gap: 0.5cqw; align-content: start; border-left: 0.6cqw solid var(--c); padding-left: 1.3cqw; }
